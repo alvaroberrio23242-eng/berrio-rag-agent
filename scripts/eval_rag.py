@@ -61,3 +61,54 @@ for g in ("nombre", "ajuste", "held"):
 print("RESUMEN " + " ".join(f"{g}={stats[g]['p1']}/{stats[g]['n']}" for g in ("nombre", "ajuste", "held")))
 if not QUIET:
     print("Mide solo recuperacion BM25 (sin Gemini). Muestra pequena: no es un benchmark.")
+
+# --- Reporte para CI: solo se escribe si EVAL_REPORT o GITHUB_STEP_SUMMARY estan definidos ---
+import json
+import os
+
+
+def _reporte():
+    grupos = {}
+    for g in ("nombre", "ajuste", "held"):
+        st = stats[g]
+        grupos[g] = {
+            "preguntas": st["n"],
+            "p_at_1": st["p1"],
+            "recall_at_3": st["r3"],
+            "mrr": round(st["rr"] / st["n"], 3),
+        }
+    sin = [
+        {"pregunta": q, "devuelve_vacio": not orden(buscar(q))}
+        for _g, q, esp in CASOS
+        if esp is None
+    ]
+    return {"grupos": grupos, "sin_evidencia": sin}
+
+
+_ruta = os.environ.get("EVAL_REPORT")
+_resumen = os.environ.get("GITHUB_STEP_SUMMARY")
+if _ruta or _resumen:
+    _rep = _reporte()
+    if _ruta:
+        with open(_ruta, "w", encoding="utf-8") as _f:
+            json.dump(_rep, _f, ensure_ascii=False, indent=2)
+    if _resumen:
+        _lineas = [
+            "### Retrieval evaluation (BM25, no LLM)",
+            "",
+            "| Group | Questions | P@1 | Recall@3 | MRR |",
+            "|-------|-----------|-----|----------|-----|",
+        ]
+        for _g, _v in _rep["grupos"].items():
+            _n = _v["preguntas"]
+            _lineas.append(
+                f"| {_g} | {_n} | {_v['p_at_1']}/{_n} | {_v['recall_at_3']}/{_n} | {_v['mrr']:.3f} |"
+            )
+        _vacias = sum(1 for _s in _rep["sin_evidencia"] if _s["devuelve_vacio"])
+        _lineas += [
+            "",
+            f"No-evidence questions answered with an empty result: {_vacias}/{len(_rep['sin_evidencia'])}.",
+            "",
+        ]
+        with open(_resumen, "a", encoding="utf-8") as _f:
+            _f.write("\n".join(_lineas) + "\n")
