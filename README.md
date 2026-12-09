@@ -1,5 +1,7 @@
 # berrio-rag-agent
 
+[![CI](https://github.com/alvaroberrio23242-eng/berrio-rag-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/alvaroberrio23242-eng/berrio-rag-agent/actions/workflows/ci.yml)
+
 Read-only AI agent that answers questions about a portfolio of software projects.
 Flask API + keyword retrieval (**BM25, pure Python, no embeddings, no vector database**) + Google Gemini through its REST API with function calling.
 
@@ -45,7 +47,9 @@ The agent only reads: it lists projects, checks a public demo and searches the i
 
 Small sample: this is a sanity check, not a benchmark.
 
-**Known limit:** there is no similarity threshold yet. Of the 3 questions with no evidence in the index, one (out-of-scope trivia) returns nothing, but two project-related ones (a price and an unknown project name) still return weak candidates instead of abstaining.
+Each CI run publishes this report in the run summary and as the `eval-report` artifact.
+
+**Abstention:** `docs_rag.buscar` returns nothing when half or more of the distinct query words appear nowhere in the index (`UMBRAL_AUSENTES = 0.5`). On the 3 no-evidence questions of the eval it now abstains 3/3, and the 17 answerable questions keep their results. The threshold was chosen on these same 20 questions, so treat it as a heuristic: a short query with a synonym missing from the index may abstain when it should not. The check is lexical (unseen words), not semantic.
 
 ## Run locally (PowerShell)
 

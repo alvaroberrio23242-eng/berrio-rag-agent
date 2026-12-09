@@ -17,6 +17,8 @@ B = 0.75
 LARGO_RAIZ = 6
 MAX_RESULTADOS = 4
 MAX_TEXTO = 700
+# Si esta fraccion (o mas) de las palabras de la consulta no aparece en todo el indice, se abstiene.
+UMBRAL_AUSENTES = 0.5
 STOPWORDS = frozenset(
     "a al algo ante como con cual cuales cuando de del donde el ella en es esta este esto "
     "hay la las le lo los me mi muy no o para pero por que se si sin son su sus tiene tienen "
@@ -74,6 +76,10 @@ def buscar(consulta, slug=None, indice=None, k=MAX_RESULTADOS):
     q = tokens(consulta)
     if not q:
         return {"resultados": [], "nota": "Consulta vacía o demasiado genérica."}
+    distintas = set(q)
+    ausentes = sum(1 for t in distintas if ind.df.get(t, 0) == 0)
+    if ausentes / len(distintas) >= UMBRAL_AUSENTES:
+        return {"resultados": [], "nota": "La documentación indexada no cubre varios términos de la consulta."}
     candidatos = [i for i, c in enumerate(ind.chunks) if not slug or c.get("slug") == slug]
     puntuados = sorted(((ind.puntuar(q, i), i) for i in candidatos), reverse=True)
     resultados = []

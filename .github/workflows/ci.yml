@@ -35,4 +35,14 @@ jobs:
         run: python -m pytest -q
 
       - name: Retrieval evaluation
+        env:
+          EVAL_REPORT: eval_report.json
         run: python scripts/eval_rag.py
+
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: eval_report.json
+          if-no-files-found: ignore

@@ -51,3 +51,4 @@ build/
 *.tmp
 *.bak
 .env
+eval_report.json
