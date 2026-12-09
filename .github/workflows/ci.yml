@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt ruff
+
+      - name: Lint (serious errors only)
+        run: ruff check . --select E9,F63,F7,F82
+
+      - name: App imports
+        run: python -c "from web.app import app; print('app OK:', app.name)"
+
+      - name: Tests (fails if none are collected)
+        run: python -m pytest -q
+
+      - name: Retrieval evaluation
+        run: python scripts/eval_rag.py

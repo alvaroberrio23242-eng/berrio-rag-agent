@@ -1,0 +1,572 @@
+{
+ "version": 2,
+ "chunks": [
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "🛰️ OSINT Search Pro",
+   "texto": "[](https://github.com/alvaroberrio23242-eng/OSINT_Search_Pro/actions/workflows/ci.yml)\n\n**Plataforma de Inteligencia de Fuentes Abiertas (OSINT)** construida con Flask. Un único cuadro de búsqueda con detección automática de tipo, agregación de motores gratuitos y módulos especializados de reconocimiento — todo con datos ya públicos.\n\n---"
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "🔍 Búsqueda inteligente",
+   "texto": "Escribe cualquier cosa — un nombre, un email, un dominio, una IP, un hash, un usuario o un teléfono — y la plataforma **detecta automáticamente el tipo** y sugiere el módulo correcto."
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "🌐 Agregador multi-motor (sin API keys)",
+   "texto": "- DuckDuckGo · Google · Bing · Brave Search · Yandex · Startpage · Mojeek\n- Ejecución **en paralelo** (ThreadPoolExecutor), con manejo de errores por motor."
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "🧩 Módulos especializados",
+   "texto": "| Módulo | Qué hace |\n|---|---|\n| **Personas** | Comprueba en tiempo real si un nombre de usuario existe en GitHub, Reddit, X, Instagram, TikTok, Facebook, Pinterest, Steam, Twitch y YouTube. |\n| **Emails** | MX, registros DNS del dominio, Gravatar y búsqueda cruzada de usuarios en GitHub. |\n| **Dominios** | WHOIS, registros DNS completos y subdominios vía Certificate Transparency (crt.sh). |\n| **Direcciones IP** | Geolocalización (país, ciudad, ISP, ASN), reverse DNS y verificación de 12 puertos comunes. |\n| **Google Dorks** | Generador automático de operadores (`site:`, `filetype:`, `intitle:`, `inurl:`, `cache:`, `related:`...) y combinaciones predefinidas. |\n| **Herramientas** | Base64, generador/identificador de hashes, decodificador de URL, generador de QR, generador de contraseñas,"
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "🧩 Módulos especializados",
+   "texto": "DNS lookup, visor de robots.txt y de cabeceras HTTP. |"
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "📊 Estadísticas reales",
+   "texto": "Contadores de búsquedas, tipos de consulta y motores usados — calculados a partir del uso real guardado en `localStorage`, no simulados."
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "🕘 Historial y favoritos",
+   "texto": "Guardado en el navegador (localStorage) con filtro de búsqueda y posibilidad de marcar consultas como favoritas."
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "🎛️ Diseño \"Recon Console\"",
+   "texto": "Interfaz oscura con sidebar persistente, paneles con esquinas tipo retícula, radar animado y fondo de partículas — pensada para transmitir la estética de una consola de reconocimiento, no una plantilla genérica.\n\n---"
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "🖥️ Capturas",
+   "texto": "> Añade aquí tus propias capturas de pantalla tras desplegar la app (`/`, `/personas`, `/dominios`, `/ips`, `/herramientas`).\n\n---"
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "🏗️ Arquitectura",
+   "texto": "```\nOSINT_Search_Pro/\n├── app.py                     # Punto de entrada Flask\n├── config.py                  # Configuración y feature flags\n├── controllers/\n│   ├── main_controller.py     # Rutas de páginas (HTML)\n│   └── api_controller.py      # Rutas de API (JSON)\n├── services/\n│   ├── detector.py            # Detección automática de tipo de consulta\n│   ├── dorks.py                # Generador de Google Dorks\n│   ├── email_intel.py         # MX / DNS / Gravatar / GitHub\n│   ├── domain_intel.py        # WHOIS / DNS / subdominios (crt.sh)\n│   ├── ip_intel.py            # Geolocalización / puertos comunes\n│   ├── username_intel.py      # Verificación multi-plataforma\n│   ├── tools_service.py       # Herramientas auxiliares\n│   ├── search_service.py      # Orquestador de motores en"
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "🏗️ Arquitectura",
+   "texto": "paralelo\n│   └── engines/                # Un módulo por motor de búsqueda\n├── static/\n│   ├── css/                   # main / components / dashboard / animations\n│   └── js/\n│       ├── api.js storage.js render.js app.js particles.js\n│       └── pages/              # Un script por página\n└── templates/                 # Jinja2 (layout + una plantilla por módulo)\n```\n\nPatrón **MVC ligero**: `controllers` (rutas) → `services` (lógica de negocio y llamadas externas) → `templates`/`static` (presentación). El frontend es JS vanilla (sin build step) que consume la API JSON interna.\n\n---"
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "🚀 Instalación",
+   "texto": "```bash\ngit clone https://github.com/alvaroberrio23242-eng/OSINT_Search_Pro.git\ncd OSINT_Search_Pro\npython -m venv .venv\nsource .venv/bin/activate          # Windows: .venv\\Scripts\\activate\npip install -r requirements.txt\ncp .env.example .env               # opcional\npython app.py\n```\n\nAbre `http://localhost:5000`."
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "Despliegue (Heroku / Render / Railway)",
+   "texto": "El proyecto ya incluye `Procfile` (`web: gunicorn app:app`). Solo conecta el repositorio y despliega.\n\n---"
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "🔑 Integraciones opcionales",
+   "texto": "Shodan, Censys, VirusTotal, HaveIBeenPwned, Hunter.io y SecurityTrails **no están activadas por defecto** (requieren claves de pago/registro). El código ya prevé sus variables de entorno en `config.py` para quien quiera extender la plataforma; sin ellas, el resto de módulos funciona con normalidad usando fuentes 100% gratuitas.\n\n---"
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "📡 API interna",
+   "texto": "Todas las rutas devuelven JSON y aceptan `POST` con cuerpo `application/json`.\n\n| Endpoint | Descripción |\n|---|---|\n| `POST /api/detect` | Detecta el tipo de una consulta |\n| `POST /api/search` | Búsqueda multi-motor |\n| `POST /api/dorks` | Genera Google Dorks |\n| `POST /api/lookup/email` | Análisis de email |\n| `POST /api/lookup/domain` | Análisis de dominio |\n| `POST /api/lookup/ip` | Análisis de IP |\n| `POST /api/lookup/username` | Verificación de usuario |\n| `POST /api/tools/*` | Base64, hash, url, password, dns, robots, headers, qr |\n\n---"
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "⚠️ Uso responsable",
+   "texto": "OSINT Search Pro consulta exclusivamente **información ya pública** (motores de búsqueda, WHOIS, DNS, certificados TLS públicos, perfiles públicos). El escaneo de puertos incluido es un chequeo diagnóstico ligero (12 puertos, timeout corto) pensado para **activos propios o con autorización expresa**. El scraping de motores de búsqueda depende de su HTML público y puede romperse si esos sitios cambian su estructura; úsalo respetando los términos de servicio de cada proveedor.\n\nEste proyecto es un ejercicio educativo / de portfolio. No está afiliado a ninguno de los motores o plataformas que consulta.\n\n---"
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "alvaroberrio23242-eng/OSINT_Search_Pro/README.md",
+   "titulo": "📄 Licencia",
+   "texto": "MIT — libre para usar, modificar y distribuir."
+  },
+  {
+   "slug": "edupack-builder",
+   "proyecto": "EduPack Builder",
+   "archivo": "alvaroberrio23242-eng/EduPack-Builder/README.md",
+   "titulo": "EduPack Builder",
+   "texto": "[](https://github.com/alvaroberrio23242-eng/EduPack-Builder/actions/workflows/tests.yml)\n\nApp web para armar paquetes educativos completos sobre **cualquier tema** — guía docente, trivia, imágenes, videos, repositorios de código y artículos, todo filtrado por licencia libre y empaquetado en un `.zip` listo para el aula.\n\nNo es un generador de contenido con IA: busca y filtra material que ya existe con licencia abierta, y organiza lo que tú escribes (guía y preguntas) en un paquete estructurado."
+  },
+  {
+   "slug": "edupack-builder",
+   "proyecto": "EduPack Builder",
+   "archivo": "alvaroberrio23242-eng/EduPack-Builder/README.md",
+   "titulo": "Qué hace",
+   "texto": "| Recurso | Fuente | Qué trae |\n|---|---|---|\n| 🖼️ Imágenes | Wikimedia Commons + Openverse | Fotos con licencia CC-BY / CC0 / dominio público |\n| 🎬 Videos | Wikimedia Commons + Internet Archive | Enlaces directos con licencia libre (no descarga el archivo completo) |\n| 💻 Repositorios | GitHub | Repos y plantillas de proyecto relacionadas con el tema |\n| 📄 Ensayos | Wikipedia | Artículos existentes (CC BY-SA) para usar como referencia |\n| 📝 Guía + trivia | Formulario | Lo que tú escribas, estructurado y empaquetado |"
+  },
+  {
+   "slug": "edupack-builder",
+   "proyecto": "EduPack Builder",
+   "archivo": "alvaroberrio23242-eng/EduPack-Builder/README.md",
+   "titulo": "Capturas",
+   "texto": "*(agrega aquí un par de screenshots del formulario y la vista previa — le dan mucho más contexto a quien visite el repo)*"
+  },
+  {
+   "slug": "edupack-builder",
+   "proyecto": "EduPack Builder",
+   "archivo": "alvaroberrio23242-eng/EduPack-Builder/README.md",
+   "titulo": "Cómo correrlo localmente",
+   "texto": "```bash\ngit clone https://github.com/alvaroberrio23242-eng/EduPack-Builder.git\ncd EduPack-Builder\npip install -r requirements.txt"
+  },
+  {
+   "slug": "edupack-builder",
+   "proyecto": "EduPack Builder",
+   "archivo": "alvaroberrio23242-eng/EduPack-Builder/README.md",
+   "titulo": "La app exige una SECRET_KEY; en local se habilita el modo desarrollo:",
+   "texto": "export EDUPACK_DEV=1        # PowerShell: $env:EDUPACK_DEV=\"1\"\npython app.py\n```\n\nAbre `http://localhost:5000`."
+  },
+  {
+   "slug": "edupack-builder",
+   "proyecto": "EduPack Builder",
+   "archivo": "alvaroberrio23242-eng/EduPack-Builder/README.md",
+   "titulo": "Estructura",
+   "texto": "```\napp.py                     # rutas Flask\nedupack/\n  content.py                # arma la guía y valida la trivia\n  images.py                  # busca y descarga imágenes por licencia libre\n  videos.py                   # busca videos con licencia libre (no descarga el archivo)\n  repos.py                     # busca repositorios y plantillas en GitHub\n  essays.py                     # busca artículos existentes en Wikipedia\n  packager.py                    # empaqueta todo en .zip\n  jobs.py                         # ejecuta la generación en segundo plano y guarda el historial\ntemplates/                        # HTML (formulario, progreso, vista previa, historial)\nstatic/                            # CSS, JS y el video de fondo\ndata/jobs/                          # paquetes generados +"
+  },
+  {
+   "slug": "edupack-builder",
+   "proyecto": "EduPack Builder",
+   "archivo": "alvaroberrio23242-eng/EduPack-Builder/README.md",
+   "titulo": "Por qué existe",
+   "texto": "Nace de automatizar dos scripts de consola sueltos en uno solo, configurable desde una interfaz web en lugar de editar código para cada tema nuevo."
+  },
+  {
+   "slug": "edupack-builder",
+   "proyecto": "EduPack Builder",
+   "archivo": "alvaroberrio23242-eng/EduPack-Builder/README.md",
+   "titulo": "Para desplegarlo online",
+   "texto": "Cualquier servicio que corra Flask sirve (Render, Railway, PythonAnywhere, Fly.io).\n- Definir la variable `SECRET_KEY` (obligatoria: sin ella la app no arranca) y dejar `FLASK_DEBUG=0`. Ver `.env.example` con las variables disponibles.\n- `data/jobs/` necesita almacenamiento persistente si quieres que el historial sobreviva a un redeploy.\n- Las búsquedas requieren salida a internet (Wikimedia, Openverse, GitHub y Wikipedia); ninguna pide clave de API.\n- El historial y los jobs viven en `data/jobs/` sin limpieza automática: no hay TTL, y crecen mientras se usa la app.\n- No hay cuentas de usuario: cada job queda ligado a la sesión del navegador que lo creó (cookie firmada por Flask). Al borrar las cookies, esos jobs dejan de verse en el historial (siguen en disco).\n- El Procfile corre **un"
+  },
+  {
+   "slug": "edupack-builder",
+   "proyecto": "EduPack Builder",
+   "archivo": "alvaroberrio23242-eng/EduPack-Builder/README.md",
+   "titulo": "Para desplegarlo online",
+   "texto": "solo worker** de gunicorn; el candado de `edupack/jobs.py` protege dentro de ese proceso. Si se escalan varios workers, ese candado ya no protege entre procesos."
+  },
+  {
+   "slug": "edupack-builder",
+   "proyecto": "EduPack Builder",
+   "archivo": "alvaroberrio23242-eng/EduPack-Builder/README.md",
+   "titulo": "Roadmap",
+   "texto": "- [ ] Generación automática de la guía con IA (opcional, sin reemplazar el texto propio)\n- [ ] Descarga real del video (hoy solo enlaza, por tamaño)\n- [ ] Exportar la trivia en formato compatible con Kahoot/Quizizz"
+  },
+  {
+   "slug": "salsaquest",
+   "proyecto": "SalsaQuest",
+   "archivo": "alvaroberrio23242-eng/salsaquest/README.md",
+   "titulo": "Ruta Salsera",
+   "texto": "Plataforma cultural salsera de Medellin.\n\nStack: Python 3.13, Flask 3.1, PostgreSQL, pytest, GitHub Actions.\n\n[](https://github.com/alvaroberrio23242-eng/salsaquest/actions/workflows/ci.yml)\n\nHealth: /health y /health/ready."
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "🎸 RockQuest",
+   "texto": "[](https://github.com/alvaroberrio23242-eng/rockquest/actions/workflows/ci.yml)\n\n**RockQuest** es una aplicación web interactiva que recorre la historia del Rock: bandas, artistas, décadas, subgéneros, récords y premios Grammy, con una estética oscura \"neón\" y fondo de video en loop.\n\n---"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "🌟 Características",
+   "texto": "- 🎬 **Fondo de video rotativo** con tarjetas de vidrio esmerilado (glassmorphism).\n- 🕰️ **Línea de tiempo** de hitos del rock.\n- 📼 **Décadas** — bandas agrupadas por su década principal, tomadas en vivo desde la base de datos.\n- 🎼 **Subgéneros** — cruce automático entre subgénero y bandas cuyo género coincide.\n- 🎸 **Bandas** con orden por popularidad, Grammys, ventas o influencia.\n- 🎤 **Artistas** — perfiles individuales con biografía.\n- 🏆 **Grammys** y **Récords** históricos del género.\n- ❓ **Trivia** de rock.\n- ✨ Efectos de hover (Hover.css) y parallax de fondo.\n\n---"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "🛠️ Tecnologías",
+   "texto": "| Capa | Tecnología |\n|---|---|\n| Backend | Python / Flask (Blueprints) |\n| Base de datos | SQLite / SQLAlchemy |\n| Frontend | HTML5, CSS3 (glassmorphism + neón), JavaScript (vanilla + jQuery para parallax) |\n| Control de versiones | Git & GitHub |\n\n---"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "📁 Estructura del proyecto",
+   "texto": "```\nrockquest/\n├── run.py\n├── requirements.txt\n└── app/\n    ├── __init__.py\n    ├── seed.py                # Carga bandas iniciales\n    ├── seed_artistas.py       # Carga artistas iniciales\n    ├── seed_grammys.py        # Carga premios Grammy iniciales\n    ├── seed_records.py        # Carga récords iniciales\n    ├── models/                # Banda, Artista, Grammy, Record + datos estáticos (décadas, subgéneros, trivia, línea de tiempo)\n    ├── routes/main.py         # Todas las rutas de la app\n    ├── services/utils.py      # Slugs de imagen + imágenes genéricas de reemplazo\n    ├── static/\n    │   ├── css/                # style.css, hover.css\n    │   ├── js/                 # video-bg.js, jquery.parallax.js, main.js, trivia.js\n    │   ├── videos/              # rock-1.mp4, rock-2.mp4,"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "📁 Estructura del proyecto",
+   "texto": "rock-3.mp4\n    │   └── images/              # bandas/, artistas/, grammys/, records/ (ver nota abajo)\n    └── templates/\n```\n\n---"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "1. Clonar el repositorio",
+   "texto": "git clone https://github.com/alvaroberrio23242-eng/rockquest.git\ncd rockquest"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "2. Crear y activar un entorno virtual",
+   "texto": "python -m venv .venv\nsource .venv/bin/activate        # En Windows: .venv\\Scripts\\activate"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "4. Cargar los datos iniciales (bandas, artistas, grammys, récords)",
+   "texto": "python -m app.seed\npython -m app.seed_artistas\npython -m app.seed_grammys\npython -m app.seed_records"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "5. Ejecutar la aplicación",
+   "texto": "python run.py\n```\n\nLa app queda disponible en `http://127.0.0.1:5000`.\n\n> Los scripts de `seed_*.py` son idempotentes: si la tabla ya tiene datos, no vuelven a insertar nada. Para recargar desde cero, borrá `instance/rockquest.db` y volvé a correrlos.\n\n---"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "🖼️ Sobre las imágenes de bandas/artistas/grammys/récords",
+   "texto": "Estas cuatro carpetas (`static/images/bandas/`, `artistas/`, `grammys/`, `records/`) están vacías a propósito: las fotos reales de una banda o artista específico, y el arte de tapa de un álbum, tienen derechos de autor y no se pueden distribuir libremente en un repo público.\n\nPor eso, `app/services/utils.py` incluye `imagen_generica()`: busca en `static/images//` una imagen genérica por índice (`generica-0.jpg`, etc.) y, si todavía no hay ninguna cargada, devuelve el placeholder compartido (`static/images/placeholder.svg`). Si más adelante conseguís los derechos de una foto específica, podés:"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "🖼️ Sobre las imágenes de bandas/artistas/grammys/récords",
+   "texto": "1. Colocarla en `static/images//.jpg` (el slug exacto lo genera `slugify()` a partir del nombre — ver `imagen_local()` en `app/services/imagenes.py`).\n2. Cambiar `imagen_generica(...)` por `imagen_local(...)` en el `seed_*.py` correspondiente.\n\n---"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "💾 Limitación de la base de datos en Render",
+   "texto": "La app usa SQLite (`instance/rockquest.db`). En Render (plan gratuito) el disco es **efímero**: cada redeploy borra la base de datos y se pierden los datos cargados desde la app. El `build.sh` vuelve a sembrar el contenido base después de cada deploy, pero cualquier dato generado en runtime (registros nuevos, etc.) no sobrevive.\n\nLa solución futura es migrar a una base de datos persistente (por ejemplo PostgreSQL con el addon de Render); mientras tanto, esta limitación queda documentada a propósito y **no** se intenta mitigar con cambios de infraestructura.\n\n---"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "🗺️ Roadmap",
+   "texto": "- [ ] Imágenes propias con licencia para bandas/artistas destacados\n- [ ] Más bandas, artistas y décadas\n- [ ] Panel de administración\n\n---"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "alvaroberrio23242-eng/rockquest/README.md",
+   "titulo": "📄 Licencia",
+   "texto": "Proyecto en desarrollo activo — licencia por definir."
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "ReviewTap",
+   "texto": "[](https://github.com/alvaroberrio23242-eng/reviewtap/actions/workflows/ci.yml)\n\n**Tu cliente toca. Tu negocio escucha.**\n\nReviewTap conecta negocios con sus clientes mediante NFC y QR, facilitando el acceso a canales oficiales de feedback y proporcionando analytics sobre las interacciones."
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Problema",
+   "texto": "Los negocios dificultan a sus clientes compartir experiencias. Los clientes no encuentran fácilmente los canales oficiales (Google Reviews, WhatsApp, Instagram, etc.) y los negocios pierden oportunidades de feedback auténtico."
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Solución",
+   "texto": "ReviewTap ofrece dispositivos NFC/QR que, al ser tocados o escaneados, llevan al cliente a una página personalizada con acceso directo a los canales oficiales del negocio."
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Stack",
+   "texto": "- **Backend:** Python 3.13, Flask 3.1, SQLAlchemy 2.0\n- **Base de datos:** PostgreSQL (producción) / SQLite (testing)\n- **Frontend:** HTML5, CSS3, JavaScript vanilla\n- **Auth:** Flask-Login, Flask-WTF (CSRF)\n- **Rate Limiting:** Flask-Limiter\n- **QR:** qrcode + Pillow\n- **Deploy:** Render"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Arquitectura",
+   "texto": "```\nreviewtap/\n├── app/\n│   ├── __init__.py          # Application Factory\n│   ├── config.py            # Config por entornos\n│   ├── extensions.py        # Flask extensions (db, migrate, login, csrf, limiter)\n│   ├── models/              # SQLAlchemy models (User, Business, Location, NFCDevice, QRCode, AnalyticsEvent, AuditLog)\n│   ├── routes/              # Blueprints (auth, business, location, devices, public, dashboard, landing, errors)\n│   ├── services/            # Lógica de negocio (authorization, auth, business, location, device, dashboard)\n│   ├── templates/           # Jinja2 (auth, dashboard, public, landing)\n│   └── static/              # CSS, JS\n├── tests/                   # 141 tests (pytest)\n├── requirements.txt\n├── .env.example\n├── render.yaml\n└── run.py\n```"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Multi-tenancy",
+   "texto": "- Registro y autenticación de usuarios\n- Roles: `admin`, `business_owner`, `staff`\n- Aislamiento por `business_id` en todas las queries\n- 404 para acceso no autorizado (previene enumeración de tenants)"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Gestión de Negocios",
+   "texto": "- CRUD completo de negocios con soft delete\n- Ubicaciones por negocio\n- Dispositivos NFC con códigos únicos de 8 caracteres\n- Generación de QR (PNG y SVG) con URL absoluta"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Página Pública",
+   "texto": "- Perfil público responsive por dispositivo NFC/QR\n- Canales configurables (Google, WhatsApp, Instagram, Facebook, TripAdvisor, Sitio web)\n- Validación de URLs de canales\n- Tracking de interacciones (escaneos, clics)\n- Eventos analytics por canal"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Dashboard",
+   "texto": "- Métricas: negocios, dispositivos, escaneos, clics, clic rate\n- Detalle por negocio con event breakdown\n- Auditoría de actividad\n- Navegación responsive con hamburger menu"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Landing Page",
+   "texto": "- Hero section, features, benefits, CTA\n- SEO optimizado"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Seguridad",
+   "texto": "- Password hashing con Werkzeug (PBKDF2)\n- CSRF protection en todos los formularios\n- Sesiones: `HTTPONLY`, `SAMESITE=Lax`, `SECURE` en producción\n- Rate limiting: 60/min en `/r/`, 30/min en `/track`\n- XSS protection (Jinja2 escaping)\n- External links: `rel=\"noopener noreferrer\"`\n- Auditoría en AuditLog"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Clonar repositorio",
+   "texto": "git clone https://github.com/alvaroberrio23242-eng/reviewtap.git\ncd reviewtap"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Crear entorno virtual",
+   "texto": "python -m venv venv\nsource venv/bin/activate  # Linux/Mac"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Ejecutar migraciones",
+   "texto": "flask db init\nflask db migrate -m \"Initial migration\"\nflask db upgrade"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Configuración",
+   "texto": "Copia `.env.example` a `.env` y configura:\n\n| Variable | Descripción | Default |\n|----------|-------------|---------|\n| `SECRET_KEY` | Clave secreta de Flask | (requerida) |\n| `DATABASE_URL` | URL de conexión a PostgreSQL | SQLite local |\n| `BASE_URL` | URL pública de la app | `http://127.0.0.1:5000` |\n| `FLASK_ENV` | Entorno de ejecución | `development` |\n| `RATELIMIT_ENABLED` | Habilitar rate limiting | `true` |"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Ejecutar con verbosidad",
+   "texto": "python -m pytest -v\n```\n\n**141 tests** cubriendo:\n\n| Suite | Tests |\n|-------|-------|\n| Infraestructura | 7 |\n| Auth | 15 |\n| Authorization | 8 |\n| Business | 15 |\n| Location | 14 |\n| Device | 17 |\n| Public | 34 |\n| Dashboard | 14 |\n| Landing | 15 |\n| **Total** | **141** |"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Endpoints",
+   "texto": "| Método | Ruta | Auth | Descripción |\n|--------|------|------|-------------|\n| GET | `/health` | No | Health check |\n| POST | `/register` | No | Registro de usuario |\n| POST | `/login` | No | Inicio de sesión |\n| POST | `/logout` | Sí | Cierre de sesión |\n| GET | `/me` | Sí | Usuario actual |\n| GET | `/` | No | Landing page |\n| GET | `/r/` | No | Página pública del dispositivo |\n| POST | `/track` | No | Tracking de clics |\n| GET/POST | `/business` | Sí | CRUD de negocios |\n| GET/POST | `/business//locations` | Sí | CRUD de ubicaciones |\n| GET/POST | `/business//devices` | Sí | CRUD de dispositivos |\n| GET | `/dashboard` | Sí | Dashboard principal |\n| GET | `/dashboard/business/` | Sí | Detalle de negocio |"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Modelo de negocio",
+   "texto": "| Plan | Negocios | Ubicaciones | Dispositivos | Precio |\n|------|----------|-------------|--------------|--------|\n| FREE | 1 | 1 | 1 | Gratis |\n| STARTER | 1 | 3 | 5 | Configurable |\n| PRO | 5 | 10 | 25 | Configurable |\n| BUSINESS | Ilimitado | Ilimitado | Ilimitado | Configurable |"
+  },
+  {
+   "slug": "reviewtap",
+   "proyecto": "ReviewTap",
+   "archivo": "alvaroberrio23242-eng/reviewtap/README.md",
+   "titulo": "Estado",
+   "texto": "**Fase 1-6.5 completada.** 141/141 tests passing.\n\nFuncionalidades implementadas: auth, roles, multi-tenancy, business CRUD, location CRUD, device CRUD, QR generation, public profiles, analytics, dashboard, landing page, rate limiting, CSRF, responsive navigation."
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Resumen",
+   "texto": "OSINT Search Pro (OSINT, estado: active, 2026). Plataforma OSINT para búsqueda y recopilación de información pública en múltiples motores de búsqueda."
+  },
+  {
+   "slug": "osint-search-pro",
+   "proyecto": "OSINT Search Pro",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Tecnologías",
+   "texto": "Python, Flask, BeautifulSoup, DNS, WHOIS, OSINT, Security, Search, Intelligence, Python"
+  },
+  {
+   "slug": "edupack-builder",
+   "proyecto": "EduPack Builder",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Resumen",
+   "texto": "EduPack Builder (Educación, estado: active, 2026). Constructor de paquetes educativos con recursos Creative Commons, videos, artículos y código."
+  },
+  {
+   "slug": "edupack-builder",
+   "proyecto": "EduPack Builder",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Tecnologías",
+   "texto": "Python, Flask, Pillow, Creative Commons API, Education, Resources, Creative Commons, Python"
+  },
+  {
+   "slug": "salsaquest",
+   "proyecto": "SalsaQuest",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Resumen",
+   "texto": "SalsaQuest (Familia, estado: active, 2025). Experiencia interactiva de trivia musical sobre salsa, cultura caribena y ritmos latinos."
+  },
+  {
+   "slug": "salsaquest",
+   "proyecto": "SalsaQuest",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Tecnologías",
+   "texto": "Python, Flask, SQLite, Bootstrap 5, Leaflet Maps, Spotify API, Music, Trivia, Education, Culture, Latin, Familia"
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Resumen",
+   "texto": "RockQuest (Familia, estado: active, 2025). Experiencia interactiva de trivia sobre la historia del rock, bandas, decadas y cultura musical."
+  },
+  {
+   "slug": "rockquest",
+   "proyecto": "RockQuest",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Tecnologías",
+   "texto": "Python, Flask, SQLite, SQLAlchemy, Hover.css, Music, Trivia, Education, Rock, Entertainment, Familia"
+  },
+  {
+   "slug": "codeaudit",
+   "proyecto": "CodeAudit",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Resumen",
+   "texto": "CodeAudit (Developer Tools, estado: development, 2026). Auditor estático para análisis y revisión de proyectos de código Python/Flask. Audita repositorios públicos de Python/Flask a partir de una URL de GitHub y genera un reporte de seguridad y calidad: detecta secretos hardcodeados, SQL por concatenación, inyección de comandos y de plantillas, deserialización insegura y SSRF. El análisis es estático (regex y AST) y no ejecuta el código auditado."
+  },
+  {
+   "slug": "codeaudit",
+   "proyecto": "CodeAudit",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Tecnologías",
+   "texto": "Python, Flask, AST, GitHub API, Security, Code, Analysis, Python, Audit"
+  },
+  {
+   "slug": "portfolio-engine",
+   "proyecto": "Portfolio Engine",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Resumen",
+   "texto": "Portfolio Engine (Portfolio, estado: development, 2026). Motor CMS para administrar y presentar portfolios de desarrollo con autenticación RBAC."
+  },
+  {
+   "slug": "portfolio-engine",
+   "proyecto": "Portfolio Engine",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Tecnologías",
+   "texto": "Python, Flask, SQLAlchemy, SQLite, Portfolio, CMS, Authentication, Python"
+  },
+  {
+   "slug": "portfolio-hub",
+   "proyecto": "Portfolio Hub",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Resumen",
+   "texto": "Portfolio Hub (Portfolio, estado: development, 2026). Centro de control y showcase del ecosistema de aplicaciones Berrío."
+  },
+  {
+   "slug": "portfolio-hub",
+   "proyecto": "Portfolio Hub",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Tecnologías",
+   "texto": "Python, Flask, HTML, CSS, JavaScript, Portfolio, Hub, Showcase, Platform"
+  },
+  {
+   "slug": "aventura-antioquena",
+   "proyecto": "Aventura Antioqueña",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Resumen",
+   "texto": "Aventura Antioqueña (Juegos, estado: development, 2026). Juego web interactivo sobre la cultura y aventuras de la región antioqueña."
+  },
+  {
+   "slug": "aventura-antioquena",
+   "proyecto": "Aventura Antioqueña",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Tecnologías",
+   "texto": "Python, Pygame, pygbag, Games, Culture, Python, Pygame, Web"
+  },
+  {
+   "slug": "proyecto-gatico",
+   "proyecto": "Proyecto Gatico",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Resumen",
+   "texto": "Proyecto Gatico (Juegos, estado: development, 2026). Juego de plataformas con personaje felino en entornos interactivos."
+  },
+  {
+   "slug": "proyecto-gatico",
+   "proyecto": "Proyecto Gatico",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Tecnologías",
+   "texto": "Python, Pygame, Games, Platformer, Python, Pygame"
+  },
+  {
+   "slug": "labvideo",
+   "proyecto": "LabVideo",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Resumen",
+   "texto": "LabVideo (Experimentos, estado: development, 2026). Laboratorio Video IA (LabVideo): editor de videos cortos y reels con efecto de cámara dron 3D y plantillas AIDA. Aplicación propia para editar y comprimir videos."
+  },
+  {
+   "slug": "labvideo",
+   "proyecto": "LabVideo",
+   "archivo": "portafolio/applications.json",
+   "titulo": "Tecnologías",
+   "texto": "TypeScript, React, Canvas API, Video, 3D, Camera, Canvas, Experiment"
+  }
+ ]
+}
