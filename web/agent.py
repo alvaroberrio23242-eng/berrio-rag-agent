@@ -91,7 +91,7 @@ def _es_url_segura(url):
 # === FIN SSRF_GUARD_BERRÍO_AI v5 ===
 
 
-MODELO_DEFECTO = "gemini-3.1-flash-lite"
+MODELO_DEFECTO = "gemini-3.5-flash-lite"
 API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 MAX_PREGUNTA = 300
 MAX_PASOS = 3
@@ -194,13 +194,24 @@ def ejecutar(nombre, args, apps, chequear):
     return {"error": "Herramienta desconocida."}
 
 
+MODELOS_RESPALDO = ("gemini-3.5-flash",)
+ESTADOS_REINTENTABLES = (404, 429, 500, 503)
+
+
 def _gemini(post, clave, modelo, contenido):
-    r = post(f"{API_BASE}/models/{modelo}:generateContent",
-             headers={"x-goog-api-key": clave}, timeout=35,
-             json={"systemInstruction": {"parts": [{"text": SISTEMA}]},
-                   "contents": contenido, "tools": [HERRAMIENTAS]})
-    r.raise_for_status()
-    return r.json()
+    candidatos = [modelo] + [m for m in MODELOS_RESPALDO if m != modelo]
+    for i, m in enumerate(candidatos):
+        r = post(f"{API_BASE}/models/{m}:generateContent",
+                 headers={"x-goog-api-key": clave}, timeout=35,
+                 json={"systemInstruction": {"parts": [{"text": SISTEMA}]},
+                       "contents": contenido, "tools": [HERRAMIENTAS]})
+        if getattr(r, "status_code", 200) in ESTADOS_REINTENTABLES and i < len(candidatos) - 1:
+            log.warning("gemini modelo=%s http=%s: probando respaldo", m, r.status_code)
+            continue
+        r.raise_for_status()
+        if i:
+            log.info("gemini respondio con el modelo de respaldo=%s", m)
+        return r.json()
 
 
 def responder(pregunta, apps, clave, modelo, chequear=comprobar_url, post=requests.post):

@@ -191,7 +191,9 @@ class Ruta(unittest.TestCase):
             self.assertEqual(r.status_code, 502)
 
     def test_502_registra_tipo_y_codigo(self):
+        llamadas = []
         def post(url, **kw):
+            llamadas.append(url)
             r = requests.Response()
             r.status_code = 429
             return r
@@ -199,9 +201,9 @@ class Ruta(unittest.TestCase):
             with self.assertLogs("berrio.agent", level="WARNING") as cap:
                 r = self.cliente(post=post).post("/api/agent", json={"pregunta": "hola"})
         self.assertEqual(r.status_code, 502)
-        self.assertIn("HTTPError", cap.output[0])
-        self.assertIn("429", cap.output[0])
-
+        self.assertEqual(len(llamadas), 2)
+        self.assertTrue(any("http=429" in l and "probando respaldo" in l for l in cap.output))
+        self.assertTrue(any("HTTPError" in l for l in cap.output))
     def test_respuesta_sin_candidates_es_502(self):
         class R:
             def raise_for_status(self): pass
