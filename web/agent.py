@@ -226,13 +226,13 @@ import json as _json
 
 def _gemini_stream(clave, modelo, contenido):
     """Llama a Gemini en modo stream y devuelve un generador de chunks."""
-    url = f"{API_BASE}/models/{modelo}:streamGenerateContent?alt=sse&key={clave}"
+    url = f"{API_BASE}/models/{modelo}:streamGenerateContent?alt=sse"
     payload = {
         "systemInstruction": {"parts": [{"text": SISTEMA}]},
         "contents": contenido,
         "tools": [HERRAMIENTAS],
     }
-    with requests.post(url, json=payload, stream=True, timeout=120) as r:
+    with requests.post(url, json=payload, headers={"x-goog-api-key": clave}, stream=True, timeout=120) as r:
         r.raise_for_status()
         for linea in r.iter_lines():
             if not linea:
@@ -365,8 +365,8 @@ def register_agent(app, get_apps, chequear=comprobar_url, post=requests.post, li
                 for evento in responder_stream(pregunta.strip(), get_apps(), clave, modelo, chequear):
                     yield f"data: {_json.dumps(evento, ensure_ascii=False)}\n\n"
             except Exception as e:
-                log.error("stream error: %s", e)
-                yield f"data: {_json.dumps({'type': 'error', 'content': str(e)})}\n\n"
+                log.error("stream error: %s", type(e).__name__)
+                yield f"data: {_json.dumps({'type': 'error', 'content': 'El modelo no respondio'})}\n\n"
 
         return Response(
             stream_with_context(generar_eventos()),
