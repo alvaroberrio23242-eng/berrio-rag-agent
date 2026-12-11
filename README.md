@@ -82,4 +82,9 @@ GitHub Actions: lint (serious errors only), app import, pytest (fails if no test
 
 ## Security
 
-See [SECURITY.md](SECURITY.md).
+- The agent is read-only and disabled by default (`AGENT_ENABLED`).
+- The model never chooses a URL: demo checks use URLs from the catalog, and they do not follow redirects.
+- The API key is sent in the `x-goog-api-key` header; `tests/test_stream_seguridad.py` covers the streaming endpoint.
+- Questions are validated: non-empty string, 300 characters max.
+
+More details in [SECURITY.md](SECURITY.md) and [DECISIONS.md](DECISIONS.md).
